@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="UTF-8">
+<title>Valentine Special 💖</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+
+body{
+  margin:0;
+  overflow:hidden;
+  font-family:'Poppins', sans-serif;
+  background: linear-gradient(135deg,#ff4e8b,#ff9ecf,#ffc1e3);
+  background-size: 400% 400%;
+  animation: bgAnimation 10s ease infinite;
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  height:100vh;
+  text-align:center;
+  color:white;
+}
+
+@keyframes bgAnimation{
+  0%{background-position:0% 50%;}
+  50%{background-position:100% 50%;}
+  100%{background-position:0% 50%;}
+}
+
+.slide{
+  position:absolute;
+  width:90%;
+  max-width:700px;
+  opacity:0;
+  transform:scale(0.8);
+  transition: all 0.8s ease;
+}
+
+.active{
+  opacity:1;
+  transform:scale(1);
+}
+
+h1{
+  font-family:'Great Vibes', cursive;
+  font-size:3.5em;
+  margin-bottom:20px;
+}
+
+h2{
+  font-weight:400;
+  line-height:1.6;
+}
+
+button{
+  padding:12px 30px;
+  margin:15px;
+  font-size:18px;
+  border:none;
+  border-radius:30px;
+  background:white;
+  color:#ff2e7a;
+  cursor:pointer;
+  transition:0.3s;
+  font-weight:bold;
+}
+
+button:hover{
+  transform:scale(1.1);
+  background:#ff2e7a;
+  color:white;
+}
+
+.heart{
+  position:absolute;
+  font-size:20px;
+  animation: float 6s linear infinite;
+}
+
+@keyframes float{
+  0%{transform:translateY(100vh);opacity:1;}
+  100%{transform:translateY(-10vh);opacity:0;}
+}
+
+.teddy{
+  font-size:120px;
+  animation:bounce 1s infinite alternate;
+}
+
+@keyframes bounce{
+  from{transform:translateY(0);}
+  to{transform:translateY(-20px);}
+}
+
+.fadeText{
+  animation:fadeIn 3s ease forwards;
+}
+
+@keyframes fadeIn{
+  from{opacity:0;}
+  to{opacity:1;}
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- Slide 1 -->
+<div class="slide active" id="slide1">
+  <h1>Hi My Beautiful Wifey 💖</h1>
+  <button onclick="nextSlide(2)">Click To Continue</button>
+</div>
+
+<!-- Slide 2 -->
+<div class="slide" id="slide2">
+  <h2>I need to ask you something... ✨</h2>
+  <button onclick="nextSlide(3)">Can I ask it?</button>
+</div>
+
+<!-- Slide 3 -->
+<div class="slide" id="slide3">
+  <h2>Babee will you be my Valentine? 💕</h2>
+  <button onclick="yesValentine()">Yes</button>
+  <button onclick="noValentine()">No</button>
+</div>
+
+<!-- If YES -->
+<div class="slide" id="yesSlide">
+  <div class="teddy">🧸🎁</div>
+  <h2>I have nothing for you...  
+  I am enough for you ❤️  
+  I am the gift from God...  
+  What else you need? 💝</h2>
+  <button onclick="nextSlide(5)">Next ❤️</button>
+</div>
+
+<!-- If NO -->
+<div class="slide" id="noSlide">
+  <h2>😭 You can't do this to me... I am your babe 💔</h2>
+  <button onclick="forceYes()">Yes I'll be your Valentine 💖</button>
+</div>
+
+<!-- Final Apology Slide -->
+<div class="slide" id="slide5">
+  <h2 class="fadeText">
+I am really really sorry for everything I have done.  
+All I ever did was hurt you.  
+I never showed or failed to express my love and never made you feel special.  
+All I did was make you irritated and upset.  
+
+I am truly sorry for everything…  
+
+But babee I really love you so much 💕  
+Please understand that I really do love you so much.  
+
+Please don't ever think of leaving me.  
+Whatever the situation or problem is, I am here for you.  
+Though I am kinda stupid sometimes,  
+please tell me what you are going through.  
+
+At last…  
+
+Happy Valentine’s Day my Valentine ❤️💋
+  </h2>
+</div>
+
+<script>
+
+function nextSlide(num){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+  document.getElementById("slide"+num).classList.add('active');
+}
+
+function yesValentine(){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+  document.getElementById("yesSlide").classList.add('active');
+}
+
+function noValentine(){
+  document.querySelectorAll('.slide').forEach(s=>s.classList.remove('active'));
+  document.getElementById("noSlide").classList.add('active');
+}
+
+function forceYes(){
+  yesValentine();
+}
+
+/* Floating Background Hearts */
+setInterval(()=>{
+  let heart=document.createElement("div");
+  heart.className="heart";
+  heart.innerHTML="💖";
+  heart.style.left=Math.random()*100+"vw";
+  heart.style.fontSize=(Math.random()*20+10)+"px";
+  document.body.appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+},500);
+
+</script>
+
+</body>
+</html>
